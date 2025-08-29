@@ -1,0 +1,131 @@
+
+html, body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  font-family: "Segoe UI", sans-serif;
+  background: #f8f9fa; 
+  color: #222;
+}
+
+ul { list-style: none; margin: 0; padding: 0; }
+
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #0c1928; 
+  color: white;
+}
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ff4d4d; 
+}
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+.nav-links li {
+  cursor: pointer;
+  transition: 0.3s;
+}
+.nav-links li:hover {
+  color: #ff4d4d;
+}
+
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(to right, #0d1b2a, #1b263b); /* dark blues */
+  color: white;
+}
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: #ff4d4d; 
+}
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: #f0f0f0;
+}
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+.btn {
+  padding: 12px 25px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-find {
+  background: #ff4d4d; 
+  color: white;
+}
+.btn-find:hover {
+  background: #e63939;
+}
+.btn-register {
+  background: white;
+  color: #0d1b2a;
+}
+.btn-register:hover {
+  background: #b8b7b7;
+}
+
+.info {
+  
+  justify-content: center;
+  gap: 20px;
+  padding: 70px 150px;
+  flex-wrap: wrap;
+  
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  
+ 
+
+}
+.card {
+  background: #ffffff;
+  padding: 20px;
+  flex: 1 1 250px;
+  max-width: 300px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.523);
+  transition: transform 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+.card h3 {
+  color: #0d1b2a;
+  margin-bottom: 10px;
+}
+.card p {
+  color: #444;
+}
+
+.footer {
+  background: #0d1b2a;
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9rem;
+  color: #ddd;
+}
+
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2rem; }
+  .hero p { font-size: 1rem; }
+  .nav-links { display: none; } 
+}
