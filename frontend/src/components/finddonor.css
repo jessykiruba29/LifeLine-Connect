@@ -1,0 +1,81 @@
+.find-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 94.5vh;
+  background: linear-gradient(to right, #0d1b2a, #e63946);
+  padding: 20px;
+}
+
+.find-form {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+}
+
+.find-form h2 {
+  margin-bottom: 20px;
+  color: #e63946;
+}
+
+.find-form input,
+.find-form select {
+  width: 90%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.find-form input:focus,
+.find-form select:focus {
+  border-color: #0d1b2a;
+}
+
+.find-form button {
+  width: 100%;
+  padding: 12px;
+  background: #0d1b2a;
+  color: white;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.find-form button:hover {
+  background: #e63946;
+}
+
+/* Results Section */
+.results {
+  margin-top: 25px;
+  text-align: left;
+}
+
+.results h3 {
+  color: #0d1b2a;
+  margin-bottom: 12px;
+}
+
+.results ul {
+  list-style: none;
+  padding: 0;
+}
+
+.results li {
+  background: #f8f9fa;
+  padding: 12px 15px;
+  margin-bottom: 12px;
+  border-left: 6px solid #e63946;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}

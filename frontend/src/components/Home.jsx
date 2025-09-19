@@ -1,5 +1,6 @@
 import React from "react";
 import "./home.css";
+import { Link } from "react-router-dom";
 
 function Homepage() {
   return (
@@ -18,8 +19,12 @@ function Homepage() {
         <h1>Donate Blood, Save Lives</h1>
         <p>Connecting donors with hospitals instantly during emergencies.</p>
         <div className="hero-buttons">
-          <button className="btn btn-find">Find Donor</button>
-          <button className="btn btn-register">Register as Donor</button>
+          <Link to="/find">
+            <button className="btn btn-find">Find Donor</button>
+          </Link>
+          <Link to="/register">
+            <button className="btn btn-register">Register as Donor</button>
+          </Link>
         </div>
       </section>
 
