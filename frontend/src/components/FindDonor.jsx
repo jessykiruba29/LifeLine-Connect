@@ -1,15 +1,23 @@
 import React, { useState } from "react";
 import axios from "axios";
 import "./finddonor.css";
+import { MapContainer, TileLayer, Marker, Popup as MapPopup } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
+import L from "leaflet";
+
+delete L.Icon.Default.prototype._getIconUrl;
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
+  iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
+  shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png"
+});
 
 function FindDonor() {
-  const [formData, setFormData] = useState({
-    name: "",
-    place: "",
-    blood: ""
-  });
-
+  const [formData, setFormData] = useState({ name: "", place: "", blood: "" });
   const [donors, setDonors] = useState([]);
+  const [showPopup, setShowPopup] = useState(false);
+  const [showMap, setShowMap] = useState(false);
+  const [selectedDonor, setSelectedDonor] = useState(null);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -17,7 +25,6 @@ function FindDonor() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     try {
       const res = await axios.get("http://localhost:5000/api/donor/find", {
         params: {
@@ -26,11 +33,23 @@ function FindDonor() {
         }
       });
       setDonors(res.data);
-      console.log(res.data);
+      setShowPopup(true);
     } catch (error) {
       console.error(error);
       setDonors([]);
+      setShowPopup(true);
     }
+  };
+
+  const closePopup = () => {
+    setShowPopup(false);
+    setShowMap(false);
+    setSelectedDonor(null);
+  };
+
+  const handleDonorClick = (donor) => {
+    setSelectedDonor(donor);
+    setShowMap(true);
   };
 
   return (
@@ -45,7 +64,6 @@ function FindDonor() {
           onChange={handleChange}
           required
         />
-
         <input
           type="text"
           name="place"
@@ -53,7 +71,6 @@ function FindDonor() {
           onChange={handleChange}
           required
         />
-
         <select
           name="blood"
           value={formData.blood}
@@ -74,26 +91,59 @@ function FindDonor() {
         <button type="submit">Find Donors</button>
       </form>
 
-      {/* Results */}
-      <div className="results">
-        {donors.length > 0 ? (
-          <div>
-            <h3>Matched Donors:</h3>
-            <div className="donor-list">
-              {donors.map((d, index) => (
-                <div key={index} className="donor-card">
-                  <h4>{d.name}</h4>
-                  <p>📍 {d.place}</p>
-                  <p>🩸 Blood Group: <b>{d.blood}</b></p>
-                  <p>📞 {d.phone}</p>
+      {showPopup && (
+        <div className="popup-overlay" onClick={closePopup}>
+          <div className="popup-box" onClick={(e) => e.stopPropagation()}>
+            <button className="close-btn" onClick={closePopup}>✖</button>
+            {donors.length > 0 ? (
+              <>
+                <h3>Matched Donors:</h3>
+                <div className="donor-list">
+                  {donors.map((d, index) => (
+                    <div
+                      key={index}
+                      className="donor-card"
+                      onClick={() => handleDonorClick(d)}
+                    >
+                      <h4>{d.name}</h4>
+                      <p>📍 {d.place}</p>
+                      <p>🩸 Blood Group: <b>{d.blood}</b></p>
+                      <p>📞 {d.phone}</p>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </>
+            ) : (
+              <div className="no-results">
+                <h4>No donors found 😔</h4>
+              </div>
+            )}
           </div>
-        ) : (
-          <p className="no-results">No donors found yet.</p>
-        )}
-      </div>
+        </div>
+      )}
+
+      {showMap && (
+        <div className="map-popup-overlay" onClick={() => setShowMap(false)}>
+          <div className="map-popup" onClick={(e) => e.stopPropagation()}>
+            <button className="close-btn" onClick={() => setShowMap(false)}>✖</button>
+            <h3>{selectedDonor?.name}</h3>
+            <p>📍 {selectedDonor?.place}</p>
+            <MapContainer
+              center={[13.0827, 80.2707]}  
+              zoom={12}
+              className="map-box"
+            >
+              <TileLayer
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                attribution='&copy; <a href="https://www.openstreetmap.org/">OSM</a>'
+              />
+              <Marker position={[13.0827, 80.2707]}>
+                <MapPopup>{selectedDonor?.name}</MapPopup>
+              </Marker>
+            </MapContainer>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

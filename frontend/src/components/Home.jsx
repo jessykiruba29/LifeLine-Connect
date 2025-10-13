@@ -57,7 +57,7 @@ function Homepage() {
       </section>
 
       <footer className="footer">
-        <p>© 2025 Blood Donor App | us@email.com</p>
+        <p>© 2025 Blood Donor App | 12762@gmail.com</p>
       </footer>
     </div>
   );
